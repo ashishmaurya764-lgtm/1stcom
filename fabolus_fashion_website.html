@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fabolus — discover elegant traditional and contemporary Indian fashion.">
+  <title>Fabolus | Indian Fashion & Tradition</title>
+  <style>
+    :root {
+      --ink: #211b1b;
+      --muted: #746b68;
+      --cream: #fbf7f2;
+      --rose: #a64f58;
+      --rose-dark: #813943;
+      --gold: #c49a59;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: Georgia, "Times New Roman", serif; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .announcement { padding: 9px 16px; text-align: center; color: white; background: var(--rose-dark); font: 12px Arial, sans-serif; letter-spacing: 1.3px; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(251,247,242,.96); border-bottom: 1px solid #eee4dc; backdrop-filter: blur(10px); }
+    .nav { max-width: 1180px; margin: auto; min-height: 76px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-size: 31px; font-weight: bold; letter-spacing: 2px; color: var(--rose-dark); }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 30px; font: 13px Arial, sans-serif; letter-spacing: .8px; text-transform: uppercase; }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-actions { display: flex; align-items: center; gap: 16px; font: 13px Arial, sans-serif; }
+    .cart { border: 1px solid #d8c8bd; background: transparent; padding: 9px 13px; border-radius: 30px; }
+    .menu-toggle { display: none; border: 0; background: transparent; font-size: 25px; }
+    .hero { min-height: 590px; display: grid; grid-template-columns: 1fr 1fr; background: #eee2d8; }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 70px max(35px, calc((100vw - 1180px)/2)); padding-right: 40px; }
+    .eyebrow { color: var(--rose); font: 12px Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; }
+    h1 { max-width: 560px; margin: 18px 0; font-size: clamp(43px, 5.5vw, 70px); line-height: 1.05; font-weight: normal; }
+    .hero-copy p { max-width: 440px; color: var(--muted); font: 16px/1.8 Arial, sans-serif; }
+    .btn { display: inline-block; margin-top: 22px; padding: 15px 27px; color: white; background: var(--rose-dark); border: 1px solid var(--rose-dark); font: 12px Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; transition: .2s; }
+    .btn:hover { background: transparent; color: var(--rose-dark); }
+    .hero-image { min-height: 590px; background: url("https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=85") center 35%/cover; }
+    section { max-width: 1180px; margin: auto; padding: 82px 24px; }
+    .section-heading { text-align: center; margin-bottom: 38px; }
+    .section-heading h2 { margin: 10px 0; font-size: 39px; font-weight: normal; }
+    .section-heading p { margin: 0; color: var(--muted); font: 14px Arial, sans-serif; }
+    .categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .category { position: relative; min-height: 390px; overflow: hidden; background: #e8dcd2; }
+    .category img { width: 100%; height: 390px; object-fit: cover; display: block; transition: transform .5s; }
+    .category:hover img { transform: scale(1.04); }
+    .category-label { position: absolute; left: 18px; right: 18px; bottom: 18px; padding: 18px; text-align: center; background: rgba(255,255,255,.91); }
+    .category-label h3 { margin: 0 0 6px; font-size: 25px; font-weight: normal; }
+    .category-label span { font: 11px Arial, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rose-dark); }
+    .featured { background: #f2eae3; max-width: none; }
+    .featured-inner { max-width: 1180px; margin: auto; padding: 0 24px; }
+    .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .product-card { background: white; }
+    .product-card img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #e9dfd7; }
+    .product-info { padding: 16px 14px 19px; }
+    .product-info h3 { margin: 0 0 8px; font-size: 18px; font-weight: normal; }
+    .price { color: var(--rose-dark); font: 14px Arial, sans-serif; }
+    .add-btn { display: block; width: 100%; margin-top: 13px; padding: 10px; border: 1px solid #d8c8bd; background: white; color: var(--ink); font: 11px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+    .add-btn:hover { background: var(--rose-dark); color: white; border-color: var(--rose-dark); }
+    .story { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; align-items: center; }
+    .story img { width: 100%; max-height: 480px; object-fit: cover; }
+    .story h2 { font-size: 43px; line-height: 1.12; font-weight: normal; margin: 14px 0; }
+    .story p { color: var(--muted); font: 15px/1.9 Arial, sans-serif; }
+    .newsletter { max-width: none; background: #e9d9cf; text-align: center; }
+    .newsletter-inner { max-width: 650px; margin: auto; padding: 0 24px; }
+    .newsletter h2 { font-size: 38px; font-weight: normal; margin: 10px 0; }
+    .newsletter p { color: var(--muted); font: 14px/1.7 Arial, sans-serif; }
+    .newsletter form { display: flex; max-width: 480px; margin: 25px auto 0; }
+    .newsletter input { min-width: 0; flex: 1; padding: 14px; border: 1px solid #d5c2b7; background: white; font: 14px Arial, sans-serif; }
+    .newsletter button { padding: 0 20px; border: 0; color: white; background: var(--rose-dark); font: 11px Arial, sans-serif; letter-spacing: 1px; }
+    footer { padding: 45px 24px; color: #e9ded7; background: #251d1d; text-align: center; }
+    footer .logo { color: white; }
+    footer p { color: #c9bcb5; font: 12px/1.8 Arial, sans-serif; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; margin: 22px 0; font: 12px Arial, sans-serif; }
+    @media (max-width: 800px) {
+      .nav { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 22px; background: var(--cream); flex-direction: column; gap: 20px; border-bottom: 1px solid #eee4dc; }
+      .nav-links.open { display: flex; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 65px 28px; }
+      .hero-image { min-height: 430px; }
+      .categories { grid-template-columns: 1fr 1fr; }
+      .products { grid-template-columns: 1fr 1fr; }
+      .story { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 480px) {
+      .nav { padding: 0 16px; }
+      .logo { font-size: 26px; }
+      .nav-actions { gap: 8px; }
+      .categories { grid-template-columns: 1fr; }
+      .category, .category img { min-height: 350px; height: 350px; }
+      section { padding: 60px 18px; }
+      .products { gap: 12px; }
+      .product-info { padding: 12px 10px 15px; }
+      .newsletter form { flex-direction: column; gap: 8px; }
+      .newsletter button { min-height: 45px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹2,499</div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      <a class="logo" href="#">FABO<span>LUS</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#collections">Collections</a><a href="#bestsellers">Bestsellers</a><a href="#story">Our Story</a>
+      </div>
+      <div class="nav-actions"><a href="#bestsellers">Explore</a><button class="cart" aria-label="Shopping cart">Bag (<span id="cartCount">0</span>)</button></div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">The art of Indian elegance</span>
+        <h1>Tradition, woven with a modern touch.</h1>
+        <p>Celebrate every moment in styles inspired by India's rich colours, crafts and timeless traditions.</p>
+        <a class="btn" href="#collections">Discover the collection</a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Elegant traditional Indian fashion"></div>
+    </div>
+
+    <section id="collections">
+      <div class="section-heading"><span class="eyebrow">Find your style</span><h2>Explore our collections</h2><p>Thoughtful styles for celebrations, everyday moments and everything between.</p></div>
+      <div class="categories">
+        <a class="category" href="#bestsellers"><img loading="lazy" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Traditional Indian outfit"><div class="category-label"><h3>Ethnic Elegance</h3><span>Explore styles</span></div></a>
+        <a class="category" href="#bestsellers"><img loading="lazy" src="https://images.unsplash.com/photo-1583391733956-6c78276477e3?auto=format&fit=crop&w=800&q=80" alt="Indian festive fashion"><div class="category-label"><h3>Festive Edit</h3><span>Explore styles</span></div></a>
+        <a class="category" href="#bestsellers"><img loading="lazy" src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=800&q=80" alt="Elegant Indian clothing"><div class="category-label"><h3>Everyday Grace</h3><span>Explore styles</span></div></a>
+      </div>
+    </section>
+
+    <div class="featured" id="bestsellers">
+      <div class="featured-inner">
+        <div class="section-heading" style="padding-top:75px"><span class="eyebrow">Handpicked for you</span><h2>Customer favourites</h2><p>Beautiful looks to make your own.</p></div>
+        <div class="products">
+          <article class="product-card"><img loading="lazy" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80" alt="Rose festive suit"><div class="product-info"><h3>Rose Festive Suit</h3><div class="price">₹2,499</div><button class="add-btn">Add to bag</button></div></article>
+          <article class="product-card"><img loading="lazy" src="https://images.unsplash.com/photo-1583391733956-6c78276477e3?auto=format&fit=crop&w=700&q=80" alt="Classic celebration look"><div class="product-info"><h3>Classic Celebration</h3><div class="price">₹3,299</div><button class="add-btn">Add to bag</button></div></article>
+          <article class="product-card"><img loading="lazy" src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=700&q=80" alt="Everyday elegance outfit"><div class="product-info"><h3>Everyday Elegance</h3><div class="price">₹1,899</div><button class="add-btn">Add to bag</button></div></article>
+          <article class="product-card"><img loading="lazy" src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=80" alt="Heritage occasion wear"><div class="product-info"><h3>Heritage Occasion Wear</h3><div class="price">₹3,799</div><button class="add-btn">Add to bag</button></div></article>
+        </div>
+      </div>
+    </div>
+
+    <section class="story" id="story">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=1000&q=85" alt="Craft and detail in Indian fashion">
+      <div><span class="eyebrow">A little about us</span><h2>Made for the moments that matter.</h2><p>At Fabolus, we believe clothing is more than what you wear. It is a way to express your story. Our style celebrates the beauty of Indian-inspired design while embracing the ease and confidence of modern living.</p><a class="btn" href="#collections">Find your favourite</a></div>
+    </section>
+
+    <div class="newsletter">
+      <div class="newsletter-inner"><span class="eyebrow">Stay in style</span><h2>A little Fabolus in your inbox</h2><p>Sign up for collection updates, styling inspiration and special offers.</p><form id="newsletterForm"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">SIGN ME UP</button></form><p id="newsletterMessage" aria-live="polite"></p></div>
+    </div>
+  </main>
+
+  <footer>
+    <a class="logo" href="#">FABO<span>LUS</span></a>
+    <div class="footer-links"><a href="#collections">Collections</a><a href="#bestsellers">Bestsellers</a><a href="#story">About us</a><a href="mailto:hello@fabolus.com">Contact</a></div>
+    <p>© <span id="year"></span> Fabolus. All rights reserved.<br>Designed with a love for Indian fashion.</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    let cartCount = 0;
+    document.querySelectorAll('.add-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        cartCount++;
+        document.getElementById('cartCount').textContent = cartCount;
+        button.textContent = 'ADDED ✓';
+        setTimeout(() => button.textContent = 'ADD TO BAG', 1300);
+      });
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('newsletterMessage').textContent = 'Thank you for subscribing!';
+      event.target.reset();
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
